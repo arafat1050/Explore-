@@ -1,0 +1,6 @@
+{
+  "name": "EXPLORE",
+  "description": "EXPLORE — Premium Glassmorphism Multi-Category E-Commerce Platform for physical goods, digital products, social growth services, mobile recharge, and gaming top-ups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

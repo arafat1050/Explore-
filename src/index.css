@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --exp-primary: #2563eb;
+  --exp-secondary: #4f46e5;
+  --exp-accent: #06b6d4;
+  --exp-bg: #f1f5f9;
+  --exp-surface: #ffffff;
+  --exp-text: #0f172a;
+  --exp-glass-alpha: 0.72;
+  --exp-glass-blur: 18px;
+  --exp-border-alpha: 0.28;
+  --exp-shadow-alpha: 0.12;
+  --exp-radius: 18px;
+  --exp-anim-speed: 1;
+  --exp-font-display: 'SolaimanLipi', 'Outfit', system-ui, sans-serif;
+  --exp-font-body: 'SolaimanLipi', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html.dark {
+  --exp-primary: #3b82f6;
+  --exp-secondary: #6366f1;
+  --exp-accent: #22d3ee;
+  --exp-bg: #050a18;
+  --exp-surface: #0b132b;
+  --exp-text: #f8fafc;
+  --exp-glass-alpha: 0.56;
+  --exp-glass-blur: 20px;
+  --exp-border-alpha: 0.14;
+  --exp-shadow-alpha: 0.36;
+}
+
+@layer base {
+  body {
+    font-family: var(--exp-font-body);
+    background-color: var(--exp-bg);
+    color: var(--exp-text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--exp-font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--exp-surface) calc(var(--exp-glass-alpha) * 100%), transparent);
+  backdrop-filter: blur(var(--exp-glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--exp-glass-blur)) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, var(--exp-border-alpha));
+  box-shadow: 0 18px 42px -18px rgba(2, 6, 23, var(--exp-shadow-alpha));
+  border-radius: var(--exp-radius);
+}
+
+html:not(.dark) .glass-panel {
+  border-color: rgba(15, 23, 42, calc(var(--exp-border-alpha) * 0.45));
+  box-shadow: 0 14px 36px -18px rgba(15, 23, 42, var(--exp-shadow-alpha));
+}
+
+.glass-subtle {
+  background: color-mix(in srgb, var(--exp-surface) calc(var(--exp-glass-alpha) * 75%), transparent);
+  backdrop-filter: blur(calc(var(--exp-glass-blur) * 0.7));
+  -webkit-backdrop-filter: blur(calc(var(--exp-glass-blur) * 0.7));
+  border: 1px solid rgba(255, 255, 255, calc(var(--exp-border-alpha) * 0.75));
+}
+
+html:not(.dark) .glass-subtle {
+  border-color: rgba(15, 23, 42, calc(var(--exp-border-alpha) * 0.35));
+}
+
+.exp-card-hover {
+  transition: transform calc(200ms * var(--exp-anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow calc(200ms * var(--exp-anim-speed)) cubic-bezier(0.16, 1, 0.3, 1),
+              border-color calc(200ms * var(--exp-anim-speed)) ease;
+}
+
+.exp-card-hover:hover {
+  transform: translateY(-3px);
+}
+
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Custom subtle scrollbars for carousels */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
